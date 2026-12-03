@@ -129,8 +129,8 @@ hl.config({
 
         -- Switch for update colors
         col = {
-            active_border   = { colors = {"rgba(7aa2f7ee)", "rgba(bb9af7ee)"}, angle = 45 },
-            inactive_border = "rgba(3b4261aa)",
+            active_border   = { colors = {"rgba(719cd6ee)", "rgba(63cdcfee)"}, angle = 45 },
+            inactive_border = "rgba(29394faa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -148,19 +148,20 @@ hl.config({
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.92,
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 12,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0x99131a24,
         },
 
         blur = {
             enabled   = true,
-            size      = 3,
-            passes    = 1,
+            size      = 6,
+            passes    = 3,
+            noise     = 0.02,
             vibrancy  = 0.1696,
         },
     },
@@ -383,6 +384,14 @@ hl.window_rule({
     },
 
     no_focus = true,
+})
+
+-- Glass effect for Waybar: blur what is behind its translucent islands
+hl.layer_rule({
+    name         = "blur-waybar",
+    match        = { namespace = "^waybar$" },
+    blur         = true,
+    ignore_alpha = 0.2,
 })
 
 -- Layer rules also return a handle.

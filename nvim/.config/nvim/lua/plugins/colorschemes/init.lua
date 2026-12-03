@@ -10,8 +10,8 @@
 -- vim.cmd("colorscheme rose-pine")
 
 -- ==========[ nightfox options ]============
--- require("plugins.colorschemes.nightfox")
--- vim.cmd("colorscheme nightfox")
+require("plugins.colorschemes.nightfox")
+vim.cmd("colorscheme nightfox")
 -- vim.cmd("colorscheme nordfox")
 
 -- ==========[ habamax ]============
@@ -22,7 +22,7 @@
 -- vim.cmd("colorscheme onedark")
 
 -- ==========[ kanagawa ]============
-require("plugins.colorschemes.kanagawa")
-vim.cmd("colorscheme kanagawa-wave")
+-- require("plugins.colorschemes.kanagawa")
+-- vim.cmd("colorscheme kanagawa-wave")
 -- vim.cmd("colorscheme kanagawa-dragon")
 -- vim.cmd("colorscheme kanagawa-lotus")

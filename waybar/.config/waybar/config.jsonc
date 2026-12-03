@@ -5,11 +5,11 @@
   "passthrough": false,
 
   // Floating bar: gaps around it, modules grouped into "islands"
-  "height": 34,
+  "height": 36,
   "spacing": 0,
   "margin-top": 6,
-  "margin-left": 5,
-  "margin-right": 5,
+  "margin-left": 8,
+  "margin-right": 8,
   "margin-bottom": 0,
 
   "modules-left": ["custom/icon", "hyprland/workspaces"],
@@ -203,17 +203,17 @@
   },
 
   "clock": {
-    "format": "󰥔  {:%H:%M}",
-    "format-alt": "󰃰  {:%a, %d %b}",
+    "format": "{:%a %d %b  %H:%M}",
+    "locale": "pt_BR.UTF-8",
     "interval": 1,
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
       "mode": "month",
       "weeks-pos": "",
       "format": {
-        "months": "<span color='#bb9af7'><b>{}</b></span>",
-        "weekdays": "<span color='#7aa2f7'><b>{}</b></span>",
-        "today": "<span color='#e0af68'><b><u>{}</u></b></span>"
+        "months": "<span color='#63cdcf'><b>{}</b></span>",
+        "weekdays": "<span color='#719cd6'><b>{}</b></span>",
+        "today": "<span color='#dbc074'><b><u>{}</u></b></span>"
       }
     },
     "actions": {

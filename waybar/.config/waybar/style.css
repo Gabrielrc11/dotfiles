@@ -1,30 +1,22 @@
-/* Tokyo Night (Catppuccin-style names kept so the rules below stay unchanged) */
-@define-color rosewater #f7768e;
-@define-color flamingo #2ac3de;
-@define-color pink #ff007c;
-@define-color mauve #bb9af7;
-@define-color red #f7768e;
-@define-color maroon #db4b4b;
-@define-color peach #ff9e64;
-@define-color yellow #e0af68;
-@define-color green #9ece6a;
-@define-color teal #73daca;
-@define-color sky #89ddff;
-@define-color sapphire #7dcfff;
-@define-color blue #7aa2f7;
-@define-color lavender #9d7cd8;
-@define-color text #c0caf5;
-@define-color subtext1 #a9b1d6;
-@define-color subtext0 #9aa5ce;
-@define-color overlay2 #787c99;
-@define-color overlay1 #565f89;
-@define-color overlay0 #545c7e;
-@define-color surface2 #414868;
-@define-color surface1 #3b4261;
-@define-color surface0 #292e42;
-@define-color base #1a1b26;
-@define-color mantle #16161e;
-@define-color crust #15161e;
+/* Nightfox palette (dark navy + blue accents), shared with Hyprland, kitty and Neovim */
+@define-color bg0      #131a24;
+@define-color bg       #192330;
+@define-color bg2      #212e3f;
+@define-color surface  #29394f;
+@define-color sel      #2b3b51;
+@define-color muted    #738091;
+@define-color subtext  #aeafb0;
+@define-color text     #cdcecf;
+
+@define-color blue     #719cd6;
+@define-color blue_br  #86abdc;
+@define-color cyan     #63cdcf;
+@define-color cyan_br  #7ad5d6;
+@define-color green    #81b29a;
+@define-color yellow   #dbc074;
+@define-color orange   #f4a261;
+@define-color red      #c94f6d;
+@define-color magenta  #9d79d6;
 
 * {
   font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
@@ -35,32 +27,32 @@
   min-height: 0;
 }
 
-/* The bar itself is invisible; the islands carry the background */
+/* The bar itself is invisible; the glass islands carry the background */
 window#waybar {
   background: transparent;
   color: @text;
 }
 
 tooltip {
-  background: alpha(@mantle, 0.95);
-  border: 1px solid alpha(@lavender, 0.4);
-  border-radius: 10px;
+  background: alpha(@bg0, 0.92);
+  border: 1px solid alpha(@blue, 0.35);
+  border-radius: 12px;
 }
 
 tooltip label {
   color: @text;
-  padding: 2px 4px;
+  padding: 4px 6px;
 }
 
-/* ---------- Islands ---------- */
+/* ---------- Glass islands (blurred by the Hyprland layer rule) ---------- */
 
 .modules-left,
-.modules-center,
 .modules-right {
-  background: alpha(@base, 0.85);
-  border: 1px solid alpha(@surface1, 0.8);
-  border-radius: 14px;
-  padding: 0 6px;
+  background: alpha(@bg, 0.55);
+  border: 1px solid alpha(@blue, 0.18);
+  border-radius: 16px;
+  padding: 0 5px;
+  box-shadow: inset 0 1px alpha(@text, 0.06);
 }
 
 #custom-icon,
@@ -78,31 +70,51 @@ tooltip label {
 #power-profiles-daemon,
 #battery,
 #clock,
-#mpris {
+#mpris,
+#custom-media-prev,
+#custom-media-play-pause,
+#custom-media-next {
+  color: @blue_br;
   padding: 0 10px;
-  margin: 4px 0;
-  border-radius: 10px;
+  margin: 5px 1px;
+  border-radius: 11px;
   transition: all 0.25s ease;
+}
+
+#custom-icon:hover,
+#custom-hardware:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#language:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#backlight:hover,
+#network:hover,
+#power-profiles-daemon:hover,
+#battery:hover,
+#mpris:hover,
+#custom-media-prev:hover,
+#custom-media-play-pause:hover,
+#custom-media-next:hover {
+  color: @text;
+  background: alpha(@surface, 0.7);
 }
 
 /* ---------- Left ---------- */
 
 #custom-icon {
-  color: @blue;
+  color: @cyan;
   font-size: 17px;
-  padding: 0 12px 0 8px;
-}
-
-#custom-icon:hover {
-  color: @mauve;
+  padding: 0 12px 0 9px;
 }
 
 #window {
-  color: @lavender;
+  color: @subtext;
 }
 
 window#waybar.empty #window {
-  color: @overlay1;
+  color: @muted;
 }
 
 /* ---------- Workspaces ---------- */
@@ -112,30 +124,68 @@ window#waybar.empty #window {
 }
 
 #workspaces button {
-  color: @overlay1;
+  color: @muted;
   background: transparent;
   padding: 0 9px;
-  margin: 5px 2px;
-  border-radius: 9px;
+  margin: 6px 2px;
+  border-radius: 10px;
   transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.68);
 }
 
 #workspaces button:hover {
   color: @text;
-  background: alpha(@surface1, 0.7);
+  background: alpha(@surface, 0.7);
   box-shadow: none;
   text-shadow: none;
 }
 
 #workspaces button.active {
-  color: @crust;
-  background: linear-gradient(90deg, @mauve, @blue);
-  padding: 0 16px;
+  color: @bg0;
+  background: linear-gradient(90deg, @blue, @cyan);
+  padding: 0 18px;
+  box-shadow: 0 0 8px alpha(@blue, 0.45);
 }
 
 #workspaces button.urgent {
-  color: @crust;
+  color: @bg0;
   background: @red;
+}
+
+/* ---------- Center ---------- */
+
+/* Center has no island: the clock floats straight over the wallpaper */
+.modules-center {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#clock {
+  color: @text;
+  padding: 0 14px;
+  text-shadow: 0 1px 3px alpha(@bg0, 0.8);
+}
+
+#clock:hover {
+  color: @cyan;
+}
+
+#mpris {
+  color: @cyan;
+  padding: 0 12px;
+}
+
+#mpris.paused { color: @muted; }
+
+#custom-media-prev,
+#custom-media-next {
+  color: @subtext;
+  padding: 0 8px;
+}
+
+#custom-media-play-pause {
+  color: @cyan;
+  padding: 0 8px;
 }
 
 /* ---------- Right ---------- */
@@ -149,32 +199,37 @@ window#waybar.empty #window {
   border-radius: 6px;
 }
 
-#custom-hardware { color: @sapphire; }
-#cpu         { color: @sapphire; }
-#memory      { color: @teal; }
-#temperature { color: @peach; }
-#temperature.critical { color: @red; }
-#language    { color: @flamingo; }
-#bluetooth   { color: @blue; }
-#bluetooth.connected { color: @sapphire; }
+/* Icons share one blue tone; only state changes get their own color */
+#custom-hardware,
+#cpu,
+#memory,
+#language,
+#network          { color: @blue_br; }
+#temperature      { color: @cyan; }
+#bluetooth        { color: @blue; }
+#bluetooth.connected { color: @cyan; }
+#pulseaudio       { color: @cyan; }
+#backlight        { color: @blue_br; }
+#battery          { color: @cyan; }
+
 #bluetooth.off,
-#bluetooth.disabled { color: @overlay0; }
-#pulseaudio  { color: @mauve; }
-#pulseaudio.muted { color: @overlay0; }
-#backlight   { color: @yellow; }
-#network     { color: @sky; }
-#network.disconnected { color: @overlay0; }
-#power-profiles-daemon.performance { color: @red; }
+#bluetooth.disabled,
+#pulseaudio.muted,
+#network.disconnected { color: @muted; }
+
+#temperature.critical { color: @red; }
+
+#power-profiles-daemon.performance { color: @orange; }
 #power-profiles-daemon.balanced    { color: @blue; }
 #power-profiles-daemon.power-saver { color: @green; }
-#battery     { color: @green; }
+
 #battery.charging,
-#battery.plugged { color: @teal; }
-#battery.warning:not(.charging) { color: @peach; }
+#battery.plugged { color: @green; }
+#battery.warning:not(.charging) { color: @yellow; }
 
 @keyframes blink {
   to {
-    background: alpha(@red, 0.25);
+    background: alpha(@red, 0.3);
   }
 }
 
@@ -182,57 +237,3 @@ window#waybar.empty #window {
   color: @red;
   animation: blink 0.8s steps(12) infinite alternate;
 }
-
-#custom-hardware:hover,
-#cpu:hover,
-#memory:hover,
-#temperature:hover,
-#language:hover,
-#bluetooth:hover,
-#pulseaudio:hover,
-#backlight:hover,
-#network:hover,
-#power-profiles-daemon:hover,
-#battery:hover {
-  background: alpha(@surface1, 0.7);
-}
-
-#clock {
-  color: @subtext1;
-  margin: 4px 0;
-  padding: 0 12px;
-}
-
-#clock:hover {
-  background: alpha(@surface1, 0.7);
-}
-
-#mpris {
-  color: @green;
-  padding: 0 12px;
-}
-
-#mpris.paused { color: @overlay2; }
-
-#mpris:hover {
-  background: alpha(@surface1, 0.7);
-}
-
-#custom-media-prev,
-#custom-media-play-pause,
-#custom-media-next {
-  color: @text;
-  padding: 0 8px;
-  margin: 4px 0;
-  border-radius: 10px;
-  transition: all 0.25s ease;
-}
-
-#custom-media-play-pause { color: @green; }
-
-#custom-media-prev:hover,
-#custom-media-play-pause:hover,
-#custom-media-next:hover {
-  background: alpha(@surface1, 0.7);
-}
-
