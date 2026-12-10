@@ -394,6 +394,14 @@ hl.layer_rule({
     ignore_alpha = 0.2,
 })
 
+-- Glass effect for Hyprlauncher: blur what is behind its translucent window
+hl.layer_rule({
+    name         = "blur-hyprlauncher",
+    match        = { namespace = "^hyprlauncher$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
