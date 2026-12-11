@@ -7,9 +7,9 @@ Minhas configurações para **Arch Linux** com **Hyprland** (Wayland), gerenciad
 | Pacote   | Destino                         | Descrição                                                        |
 | -------- | ------------------------------- | ---------------------------------------------------------------- |
 | `hypr`   | `~/.config/hypr/hyprland.lua`   | Config do Hyprland em Lua: monitores, tema escuro, input, binds |
-| `waybar` | `~/.config/waybar/`             | Barra flutuante em "ilhas", estilo CSS e menu de energia        |
+| `waybar` | `~/.config/waybar/`             | Barra superior minimalista em vidro fosco e menu de energia      |
 | `nvim`   | `~/.config/nvim/`               | Neovim em Lua (baseado em [selan/neovim](https://codeberg.org/selan/neovim)) |
-| `kitty`  | `~/.config/kitty/`              | Terminal translúcido com a paleta Nightfox                       |
+| `kitty`  | `~/.config/kitty/`              | Terminal translúcido com tema gerenciado pelo seletor de paletas |
 | `zsh`    | `~/.zshrc`                      | Starship, autosuggestions, syntax highlighting e histórico      |
 | `input`  | `~/.XCompose`, `~/.config/fcitx5/`, `~/.config/{code,chrome}-flags.conf` | fcitx5 + XCompose: ç com `us-intl` no Chrome/VS Code |
 
@@ -70,11 +70,32 @@ Atalhos principais (`Super` = tecla Windows):
 | `Super + Shift + 1–0`     | Mover janela para workspace           |
 | `Super + S`               | Workspace especial (scratchpad)       |
 | `Super + Shift + S`       | Captura de área para o clipboard      |
+| `Super + Shift + T`       | Seletor de temas (`theme.sh`)         |
 | `Super + M`               | Sair do Hyprland                      |
+
+### Temas
+
+A paleta de cores é unificada entre **Hyprland**, **Waybar**, **Kitty**, **Hyprlock** e **Hyprlauncher** (`hyprtoolkit`) através do script `~/.config/hypr/scripts/theme.sh`, com os seguintes presets em `hypr/.config/hypr/themes/`:
+
+- **Catppuccin Mocha** (`catppuccin-mocha`, padrão)
+- **Nightfox** (`nightfox`)
+- **Tokyo Night** (`tokyo-night`)
+- **Gruvbox Dark** (`gruvbox-dark`)
+- **Rosé Pine** (`rose-pine`)
+- **Kanagawa Wave** (`kanagawa-wave`)
+- **Nord** (`nord`)
+- **Everforest Dark** (`everforest-dark`)
+
+Uso:
+
+- `Super + Shift + T` (ou `~/.config/hypr/scripts/theme.sh` sem argumentos): abre o menu no `hyprlauncher` para escolher e aplicar o tema ao vivo
+- `~/.config/hypr/scripts/theme.sh <slug>`: aplica diretamente (ex.: `catppuccin-mocha`, `tokyo-night`)
+- `~/.config/hypr/scripts/theme.sh --list` / `--current`: lista as paletas disponíveis ou mostra a ativa
+- Para adicionar uma nova paleta, crie um arquivo `hypr/.config/hypr/themes/<slug>.sh` seguindo as variáveis de `catppuccin-mocha.sh` ou `nightfox.sh`
 
 ### Waybar
 
-- Barra flutuante no topo com módulos agrupados
+- Barra superior fina em vidro fosco estilo macOS com cápsula central para relógio e mídia
 - Workspaces, relógio com calendário, CPU/RAM/temperatura, layout do teclado, volume, brilho, perfil de energia e bateria
 - Menu de energia (`scripts/power.sh`) usando o `hyprlauncher` em modo dmenu, com confirmação antes de desligar/reiniciar/sair
 

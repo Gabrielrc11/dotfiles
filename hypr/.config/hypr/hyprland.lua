@@ -14,6 +14,8 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
+local theme = require("theme")
+
 -----------------
 --- DARK MODE ---
 -----------------
@@ -129,8 +131,8 @@ hl.config({
 
         -- Switch for update colors
         col = {
-            active_border   = { colors = {"rgba(719cd6ee)", "rgba(63cdcfee)"}, angle = 45 },
-            inactive_border = "rgba(29394faa)",
+            active_border   = { colors = theme.active_border, angle = 45 },
+            inactive_border = theme.inactive_border,
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -154,7 +156,7 @@ hl.config({
             enabled      = true,
             range        = 12,
             render_power = 3,
-            color        = 0x99131a24,
+            color        = theme.shadow,
         },
 
         blur = {
@@ -303,6 +305,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("~/.config/waybar/scripts/power.sh"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme.sh"))
 hl.bind("XF86PowerOff", hl.dsp.exec_cmd("~/.config/waybar/scripts/power.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

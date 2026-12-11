@@ -4,12 +4,12 @@
   "reload_style_on_change": true,
   "passthrough": false,
 
-  // Floating bar: gaps around it, modules grouped into "islands"
-  "height": 36,
+  // Slim flush macOS-style frosted glass top bar
+  "height": 30,
   "spacing": 0,
-  "margin-top": 6,
-  "margin-left": 8,
-  "margin-right": 8,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
   "margin-bottom": 0,
 
   "modules-left": ["custom/icon", "hyprland/workspaces"],
@@ -58,20 +58,10 @@
     "show-passive-items": true
   },
 
-  // CPU / RAM / temp, collapsed behind an icon; hover expands to the left
+  // CPU / RAM / temp, always visible
   "group/hardware": {
     "orientation": "horizontal",
-    "drawer": {
-      "transition-duration": 400,
-      "children-class": "hardware-child",
-      "transition-left-to-right": false
-    },
-    "modules": ["custom/hardware", "cpu", "memory", "temperature"]
-  },
-
-  "custom/hardware": {
-    "format": "󰍛",
-    "tooltip": false
+    "modules": ["cpu", "memory", "temperature"]
   },
 
   "cpu": {
@@ -94,15 +84,15 @@
 
   // Keyboard layout (br / us-intl); click or Super+Space switches
   "hyprland/language": {
-    "format": "󰌌  {short}",
-    "format-br": "󰌌  BR",
-    "format-us": "󰌌  US",
+    "format": "{short}",
+    "format-br": "BR",
+    "format-us": "US",
     "on-click": "hyprctl switchxkblayout all next"
   },
 
   "pulseaudio": {
     "format": "{icon}",
-    "format-muted": "󰝟  muted",
+    "format-muted": "󰝟",
     "format-bluetooth": "{icon}",
     "tooltip-format": "Volume: {volume}%",
     "format-icons": {
@@ -203,7 +193,7 @@
   },
 
   "clock": {
-    "format": "{:%a %d %b  %H:%M}",
+    "format": "{:%a %d %b  ·  %H:%M}",
     "locale": "pt_BR.UTF-8",
     "interval": 1,
     "tooltip-format": "<tt>{calendar}</tt>",
@@ -211,9 +201,9 @@
       "mode": "month",
       "weeks-pos": "",
       "format": {
-        "months": "<span color='#63cdcf'><b>{}</b></span>",
-        "weekdays": "<span color='#719cd6'><b>{}</b></span>",
-        "today": "<span color='#dbc074'><b><u>{}</u></b></span>"
+        "months": "<span color='#81a1c1'><b>{}</b></span>",
+        "weekdays": "<span color='#88c0d0'><b>{}</b></span>",
+        "today": "<span color='#ebcb8b'><b><u>{}</u></b></span>"
       }
     },
     "actions": {
